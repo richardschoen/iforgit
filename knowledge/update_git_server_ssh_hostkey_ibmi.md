@@ -19,11 +19,11 @@ Since this happened after a TR update it's probably caused by an updated version
 A list of known hosts is stored by user in the following file per user: 
 ```/home/USERID/.ssh/known_hosts```
 
-The ```known_hosts``` file is simply a text file with a list of SSH servers and server keys.
+The ```known_hosts``` file is simply a text file with a list of SSH servers and server keys stored for each SSH user in their /home/USERID/.ssh directory.  
 
 You can manually edit and remove old entries from the known_hosts list if you like.
 
-If you do this you must also do a manual Ssh connection to git to re-save the entry on first connect to your known_hosts file.
+If you do this you must also do a manual SSH connection to git to re-save the entry on first connect to your known_hosts file.
 
 Follow the instructions below to fix the issue and you should be all set.
 
