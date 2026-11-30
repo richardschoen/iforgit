@@ -57,10 +57,14 @@ Now you should be able to run any git commands for your git server.
 ### This example shows how to remove and manually re-accept the new key for github.com when logged into an SSH session
 
 This command removes any known_hosts entries for gitHub.com     
-```ssh-keygen -R github.com -f "$HOME/.ssh/known_hosts”```.  
+```
+ssh-keygen -R github.com -f "$HOME/.ssh/known_hosts”
+```  
 
 This command should interactively connect to your Git site and prompt to accept the new server host key assuming github.com   
-```ssh git@github.com```
+```
+ssh git@github.com
+```
 
 It will one-time prompt you for a Yes/No selection And you have to accept: yes   
 ```
