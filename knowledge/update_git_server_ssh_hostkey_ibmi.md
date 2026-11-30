@@ -33,17 +33,19 @@ It looks like the SSH client was probably updated on IBM i or it could be your G
 Know hosts file:
 ```/home/userid/.ssh/known_hosts```
 
-One way to fix is you can manually remove the older host entry from the ```known_hosts``` file for your user and confirm the new key next time you connect manually via SSH. If you manually re-accept a new SSH server identification it has to be by connecting to the git SSH site from an SSH terminal or putty session. Once connected you will be prompted to confirm the new SSH server identification key for the selected git server site and you will select: ```yes``` You can also remove the old server identification entry from ```known_hosts``` and automatically re-accept the new key. 
+- One way to fix is you can manually remove the older host entry from the ```known_hosts``` file for your user and confirm the new key next time you connect manually via SSH.
+- Manually accept. If you manually re-accept a new SSH server identification it has to be by connecting to the git SSH site from an SSH terminal or putty session. Once connected you will be prompted to confirm the new SSH server identification key for the selected git server site and you will select: ```yes```
+- Automatically accept new Ssh identification. You can also remove the old server identification entry from ```known_hosts``` and automatically re-accept the new key. 
 
 ### This example shows how to remove and automatically re-accept the new key for github.com when logged into an SSH session
 
-This command removes any known_hosts entries for gitHub.com
+This command removes any known_hosts entries for github.com    
 ```ssh-keygen -R github.com -f "$HOME/.ssh/known_hosts”```.  
 
-This command should connect to your Git site and auto-accept the new server host key assuming github.com
+This command should connect to your Git site and auto-accept the new server host key assuming github.com   
 ```ssh -o StrictHostKeyChecking=accept-new git@github.com```
 
-You will probably see a message like this if the new key is accepted automatically;   
+You will probably see a message like this if the new key is accepted automatically    
 ```
 Warning: Permanently added 'github.com' (ECDSA) to the list of known hosts.
 PTY allocation request failed on channel 0
@@ -54,7 +56,7 @@ Now you should be able to run any git commands for your git server.
 
 ### This example shows how to remove and manually re-accept the new key for github.com when logged into an SSH session
 
-This command removes any known_hosts entries for gitHub.com.  
+This command removes any known_hosts entries for gitHub.com     
 ```ssh-keygen -R github.com -f "$HOME/.ssh/known_hosts”```.  
 
 This command should interactively connect to your Git site and prompt to accept the new server host key assuming github.com   
@@ -77,7 +79,7 @@ PTY allocation request failed on channel 0
 Hi user1! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
-Now After accepting the new host key things should work normally again.
+Now After accepting the new host key things should work normally again.  
 
 You should be able to run any git commands for your git server.
 
