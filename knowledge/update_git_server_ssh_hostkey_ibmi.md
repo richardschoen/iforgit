@@ -35,7 +35,7 @@ Know hosts file:
 
 - One way to fix is you can manually remove the older host entry from the ```known_hosts``` file for your user and confirm the new key next time you connect manually via SSH.
 - Manually accept. If you manually re-accept a new SSH server identification it has to be by connecting to the git SSH site from an SSH terminal or putty session. Once connected you will be prompted to confirm the new SSH server identification key for the selected git server site and you will select: ```yes```
-- Automatically accept new Ssh identification. You can also remove the old server identification entry from ```known_hosts``` and automatically re-accept the new key. 
+- Automatically accept new SSH identification. You can also remove the old server identification entry from ```known_hosts``` and automatically re-accept the new key. 
 
 ### This example shows how to remove and automatically re-accept the new key for github.com when logged into an SSH session
 
