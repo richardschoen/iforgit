@@ -89,6 +89,31 @@ Now After accepting the new host key things should work normally again.
 
 You should be able to run any git commands for your git server.
 
+## Testing your current Git SSH server connection via ssh command with no repository specified
+
+Run the following command to see if you already have an accepted SSH host server key.
+```
+ssh -T git@github.com
+```
+If you see a prompt similar to this it will one-time prompt you for a Yes/No selection And you have to accept: yes   
+```
+The authenticity of host 'github.com (140.82.114.3)' can't be established.
+ECDSA key fingerprint is SHA256:p2QAMXNIC1TJYWeIOttrVc98/R1BUFWu3/LiyKgUfQM.
+Are you sure you want to continue connecting (yes/no/[fingerprint])?
+```
+
+Type ```yes``` and press Enter to accept. And now the new SSH server host key will be saved to:   
+```/home/userid/.ssh/known_hosts```
+
+You should then see a message something like this:   
+```
+Warning: Permanently added 'github.com' (ECDSA) to the list of known hosts.
+PTY allocation request failed on channel 0
+Hi user1! You've successfully authenticated, but GitHub does not provide shell access.
+```
+
+Now After accepting the new host key things should work normally again.  
+
 ## Testing Your Git SSH server host key using iForGit CL command
 You can check the SSH server identification status using the following CL command example. This one uses library: YOURLIB1
 
