@@ -87,8 +87,10 @@ Now After accepting the new host key things should work normally again.
 
 You should be able to run any git commands for your git server.
 
-## Testing Git SSH server host key using iForGit CL command
+## Testing Your Git SSH server host key using iForGit CL command
 You can check the SSH server identification status using the following CL command example. This one uses library: YOURLIB1
+
+❗Each user that interacts with a git server will need to run this CL command check when logged on as a 5250 user.  
 
 Here’s how you can use CL to test to see if your Git SSH connection is working again for iForGit. Use your selected library iForGit enabled repository.   
 ```IFORGIT/GITCMD LIBRARY(YOURLIB1) CMDOPTS('ls-remote') DSPSTDOUT(*YES)```   
