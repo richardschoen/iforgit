@@ -1,4 +1,4 @@
-# Update Server SSH Server Host Key 
+# Update Git Server SSH Server Host Key 
 Customer started getting SSH errors connecting to Git when exporting source using the iForGit commands. 
 
 This usually means a SSH server host key change was sensed when attempting to run a git commands, 
