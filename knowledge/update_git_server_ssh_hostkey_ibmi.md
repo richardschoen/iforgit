@@ -91,7 +91,7 @@ You should be able to run any git commands for your git server.
 You can check the SSH server identification status using the following CL command example. This one uses library: YOURLIB1
 
 Here’s how you can use CL to test to see if your Git SSH connection is working again for iForGit. Use your selected library iForGit enabled repository.   
-```GITCMD LIBRARY(YOURLIB1) CMDOPTS('ls-remote') DSPSTDOUT(*YES)```   
+```IFORGIT/GITCMD LIBRARY(YOURLIB1) CMDOPTS('ls-remote') DSPSTDOUT(*YES)```   
 
 If you see this in the results displayed you still have an SSH issue:   
 ```
