@@ -4,6 +4,8 @@ Customer started getting SSH errors connecting to Git when exporting source usin
 This usually means a SSH server host key change was sensed when attempting to run a git commands, 
 but needs to be rectified an updated SSH server host key is needed. 
 
+❗This article uses GitHub for its git site examples, but the instructions should be pretty much the same for GitLab or other SSH enabled Git remote servers.
+
 **Specific error message was:**.  
 ```WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED.```
 
