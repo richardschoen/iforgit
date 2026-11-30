@@ -90,7 +90,7 @@ You should be able to run any git commands for your git server.
 ## Testing Git SSH server host key using iForGit CL command
 You can check the SSH server identification status using the following CL command example. This one uses library: YOURLIB1
 
-Here’s how you can use CL to test to see if your Git SSH connection is working again for iForGit. Use your selected library.   
+Here’s how you can use CL to test to see if your Git SSH connection is working again for iForGit. Use your selected library iForGit enabled repository.   
 ```GITCMD LIBRARY(YOURLIB1) CMDOPTS('ls-remote') DSPSTDOUT(*YES)```   
 
 If you see this in the results displayed you still have an SSH issue:   
@@ -108,6 +108,7 @@ From ssh://git@github.com:/yourname/YOURLIB1
 455fbb01814f665625627a2baaf55953e069f296 HEAD                  
 455fbb01814f665625627a2baaf55953e069f296 refs/heads/master     
 ```
+**If this doesn't help resolve the issue, please reach out for help.**
 
 ## AI Commentary
 Since IBM i is the SSH client, the warning means the external Git server presented a host key that didn’t match the key saved in IBM i’s known_hosts. The TR/PTF maintenance could have changed which SSH executable Git uses or how it selects a server key. For example, IBM i 7.5 PTF SJ07372 upgrades the native OpenSSH client from 8.6 to 9.6p1. The timing alone doesn’t establish the cause. The Git provider could also have rotated its key, or the connection could be reaching a different endpoint. ibm.com
@@ -124,9 +125,3 @@ If the fingerprint matches exactly, remove the stale entry from the file named i
 ssh-keygen -R github.com -f "$HOME/.ssh/known_hosts"
 ssh -o StrictHostKeyChecking=ask -T git@github.com
 For a custom port, use [hostname]:port with ssh-keygen -R. If the fingerprint differs from the official one, leave known_hosts in place and check the destination hostname, port, and any SSH proxy shown in the trace. man.openbsd.org
-
-
-
-
-
-
